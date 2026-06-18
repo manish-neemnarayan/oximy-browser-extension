@@ -1,0 +1,8 @@
+data: {"model":"gpt-4o","choices":[{"delta":{"content":"The capital"}}]}
+
+data: {"choices":[{"delta":{"content":" of France"}}]}
+
+data: {"choices":[{"delta":{"content":" is Paris."}}]}
+
+data: [DONE]
+

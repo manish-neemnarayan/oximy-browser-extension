@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Oximy Interceptor",
+  "version": "0.1.0",
+  "description": "Tees the browser's own AI network calls and reassembles streamed token deltas into clean conversation records.",
+  "background": {
+    "service_worker": "src/sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": ["src/assembler.js", "src/hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": ["src/content.js"],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    }
+  ],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*"
+  ],
+  "permissions": ["storage"],
+  "minimum_chrome_version": "111"
+}

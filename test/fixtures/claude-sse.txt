@@ -1,0 +1,18 @@
+event: message_start
+data: {"type":"message_start","message":{"model":"claude-opus-4","usage":{"input_tokens":10}}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","delta":{"type":"text_delta","text":"The capital"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","delta":{"type":"text_delta","text":" of France"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","delta":{"type":"text_delta","text":" is Paris."}}
+
+event: message_delta
+data: {"type":"message_delta","usage":{"output_tokens":8}}
+
+event: message_stop
+data: {"type":"message_stop"}
+
